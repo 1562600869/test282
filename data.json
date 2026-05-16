@@ -1,0 +1,89 @@
+{
+  "users": {
+    "testuser": {
+      "username": "testuser",
+      "password": "123456",
+      "balance": 100,
+      "deposit_paid": true,
+      "current_ride": null
+    }
+  },
+  "bikes": {
+    "1000": {
+      "id": "1000",
+      "model": "标准款",
+      "status": "available",
+      "lat": 39.9042,
+      "lng": 116.4074
+    },
+    "1001": {
+      "id": "1001",
+      "model": "标准款",
+      "status": "available",
+      "lat": 39.894200000000005,
+      "lng": 116.39739999999999
+    },
+    "1002": {
+      "id": "1002",
+      "model": "标准款",
+      "status": "available",
+      "lat": 39.9042,
+      "lng": 116.4074
+    },
+    "1003": {
+      "id": "1003",
+      "model": "标准款",
+      "status": "available",
+      "lat": 39.9142,
+      "lng": 116.4174
+    },
+    "1004": {
+      "id": "1004",
+      "model": "标准款",
+      "status": "available",
+      "lat": 39.924200000000006,
+      "lng": 116.42739999999999
+    }
+  },
+  "rides": [
+    {
+      "id": 1,
+      "username": "testuser",
+      "bike_id": "1000",
+      "start_time": "2026-05-16T18:47:45.680444",
+      "date": "2026-05-16",
+      "start_lat": 39.8842,
+      "start_lng": 116.3874,
+      "end_time": "2026-05-16T18:47:45.740017",
+      "end_lat": 39.9042,
+      "end_lng": 116.4074,
+      "duration": 0,
+      "cost": 0
+    }
+  ],
+  "parking_spots": [
+    {
+      "id": 1,
+      "name": "北京站",
+      "lat": 39.9042,
+      "lng": 116.4274,
+      "radius": 50
+    },
+    {
+      "id": 2,
+      "name": "天安门",
+      "lat": 39.9042,
+      "lng": 116.4074,
+      "radius": 50
+    },
+    {
+      "id": 3,
+      "name": "王府井",
+      "lat": 39.9139,
+      "lng": 116.4103,
+      "radius": 50
+    }
+  ],
+  "next_user_id": 1,
+  "next_bike_id": 1005
+}

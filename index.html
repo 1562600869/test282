@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>共享单车运营管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚲 共享单车运营管理系统</h1>
+        </header>
+
+        <div id="auth-section" class="section">
+            <h2>用户登录 / 注册</h2>
+            <div class="auth-forms">
+                <div class="form-group">
+                    <label>用户名：</label>
+                    <input type="text" id="username" placeholder="请输入用户名">
+                </div>
+                <div class="form-group">
+                    <label>密码：</label>
+                    <input type="password" id="password" placeholder="请输入密码">
+                </div>
+                <div class="btn-group">
+                    <button onclick="register()">注册</button>
+                    <button onclick="login()">登录</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="main-section" class="section" style="display: none;">
+            <div class="user-info">
+                <h3>欢迎，<span id="welcome-username"></span></h3>
+                <p>余额：<span id="user-balance">0</span> 分</p>
+                <p>押金状态：<span id="deposit-status">未支付</span></p>
+                <div id="current-ride-info" style="display: none;">
+                    <p class="riding">🚴 正在骑行中... 车辆编号：<span id="riding-bike"></span></p>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('ride')">骑行</button>
+                <button class="tab-btn" onclick="showTab('history')">骑行历史</button>
+                <button class="tab-btn" onclick="showTab('bikes')">车辆管理</button>
+                <button class="tab-btn" onclick="showTab('parking')">停车点</button>
+                <button class="tab-btn" onclick="showTab('stats')">运营统计</button>
+                <button class="tab-btn" onclick="showTab('account')">账户管理</button>
+            </div>
+
+            <div id="ride-tab" class="tab-content">
+                <h3>开始骑行</h3>
+                <div class="form-group">
+                    <label>车辆编号：</label>
+                    <input type="text" id="bike-id-input" placeholder="输入车辆编号模拟扫码">
+                </div>
+                <button onclick="startRide()" class="primary-btn">开始骑行</button>
+
+                <div id="end-ride-section" style="display: none; margin-top: 20px;">
+                    <h3>结束骑行</h3>
+                    <div class="form-group">
+                        <label>还车纬度：</label>
+                        <input type="text" id="end-lat" value="39.9042">
+                    </div>
+                    <div class="form-group">
+                        <label>还车经度：</label>
+                        <input type="text" id="end-lng" value="116.4074">
+                    </div>
+                    <button onclick="endRide()" class="danger-btn">结束骑行并结算</button>
+                </div>
+            </div>
+
+            <div id="history-tab" class="tab-content" style="display: none;">
+                <h3>骑行历史记录</h3>
+                <div id="ride-history-list" class="history-list"></div>
+            </div>
+
+            <div id="bikes-tab" class="tab-content" style="display: none;">
+                <h3>车辆列表</h3>
+                <button onclick="showAddBikeForm()" class="primary-btn" style="margin-bottom: 15px;">+ 添加车辆</button>
+                <div id="add-bike-form" style="display: none; margin-bottom: 20px; padding: 15px; background: #f5f5f5; border-radius: 8px;">
+                    <h4>添加新车辆</h4>
+                    <div class="form-group">
+                        <label>型号：</label>
+                        <input type="text" id="new-bike-model" value="标准款">
+                    </div>
+                    <div class="form-group">
+                        <label>状态：</label>
+                        <select id="new-bike-status">
+                            <option value="available">可用</option>
+                            <option value="maintenance">维修中</option>
+                            <option value="scrapped">报废</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>纬度：</label>
+                        <input type="text" id="new-bike-lat" value="39.9042">
+                    </div>
+                    <div class="form-group">
+                        <label>经度：</label>
+                        <input type="text" id="new-bike-lng" value="116.4074">
+                    </div>
+                    <button onclick="addBike()" class="primary-btn">添加</button>
+                    <button onclick="hideAddBikeForm()" style="margin-left: 10px;">取消</button>
+                </div>
+                <div id="bikes-list" class="bikes-grid"></div>
+            </div>
+
+            <div id="parking-tab" class="tab-content" style="display: none;">
+                <h3>合规停车点</h3>
+                <button onclick="showAddParkingForm()" class="primary-btn" style="margin-bottom: 15px;">+ 添加停车点</button>
+                <div id="add-parking-form" style="display: none; margin-bottom: 20px; padding: 15px; background: #f5f5f5; border-radius: 8px;">
+                    <h4>添加新停车点</h4>
+                    <div class="form-group">
+                        <label>名称：</label>
+                        <input type="text" id="new-parking-name" placeholder="例如：北京站">
+                    </div>
+                    <div class="form-group">
+                        <label>纬度：</label>
+                        <input type="text" id="new-parking-lat">
+                    </div>
+                    <div class="form-group">
+                        <label>经度：</label>
+                        <input type="text" id="new-parking-lng">
+                    </div>
+                    <div class="form-group">
+                        <label>半径(米)：</label>
+                        <input type="text" id="new-parking-radius" value="50">
+                    </div>
+                    <button onclick="addParkingSpot()" class="primary-btn">添加</button>
+                    <button onclick="hideAddParkingForm()" style="margin-left: 10px;">取消</button>
+                </div>
+                <div id="parking-list" class="parking-list"></div>
+            </div>
+
+            <div id="stats-tab" class="tab-content" style="display: none;">
+                <h3>运营统计</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-active-bikes">-</div>
+                        <div class="stat-label">活跃车辆数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-today-rides">-</div>
+                        <div class="stat-label">今日骑行次数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-revenue">-</div>
+                        <div class="stat-label">今日营收(分)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-broken">-</div>
+                        <div class="stat-label">故障车辆数</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="account-tab" class="tab-content" style="display: none;">
+                <h3>账户管理</h3>
+                <div class="form-group">
+                    <label>充值金额(分)：</label>
+                    <input type="number" id="recharge-amount" value="10000" min="1">
+                </div>
+                <button onclick="recharge()" class="primary-btn">充值</button>
+                
+                <div style="margin-top: 20px;">
+                    <h4>押金支付 (9900分 = 99元)</h4>
+                    <button onclick="payDeposit()" class="primary-btn" id="pay-deposit-btn">支付押金</button>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <button onclick="logout()" class="danger-btn">退出登录</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
